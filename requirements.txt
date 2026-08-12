@@ -1,0 +1,15 @@
+# Dashboard and analytical pipeline
+streamlit
+pandas
+numpy
+plotly
+# The persisted StandardScaler and K-Means artifacts were produced with this version.
+scikit-learn==1.7.2
+ortools
+
+# Notebook analysis and reproducible report generation
+matplotlib
+seaborn
+ipython
+pypdf
+reportlab

@@ -1,0 +1,168 @@
+{
+  "project": "Waste Collection Route Optimizer",
+  "generated_by": "Notebook 05 -- Dashboard Preparation & Export",
+  "depot": {
+    "DEPOT_LAT": 35.780023413346086,
+    "DEPOT_LON": -78.81060982957449,
+    "source": "Geographic centroid of all 345 zone coordinates (assumption -- not real facility)"
+  },
+  "clustering": {
+    "FINAL_CLUSTER_COL": "kmeans_cluster",
+    "KMEANS_K": 17,
+    "RANDOM_SEED": 42,
+    "n_clusters": 17,
+    "min_zones_per_cluster": 10,
+    "max_zones_per_cluster": 37,
+    "avg_zones_per_cluster": 20.2941,
+    "TARGET_ZONES_PER_CLUSTER_MIN": 15,
+    "TARGET_ZONES_PER_CLUSTER_MAX": 35,
+    "spatial_features": [
+      "geo_point_X",
+      "geo_point_Y"
+    ],
+    "scaler_path": "e:\\DATAVIDWAN\\Waste_Collection_Route_Optimizer\\models\\cluster_scaler.pkl",
+    "kmeans_model_path": "e:\\DATAVIDWAN\\Waste_Collection_Route_Optimizer\\models\\kmeans_model.pkl",
+    "label_map": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 9,
+      "10": 10,
+      "11": 11,
+      "12": 12,
+      "13": 13,
+      "14": 14,
+      "15": 15,
+      "16": 16
+    },
+    "label_map_note": "Maps refit KMeans predicted label -> Notebook 03 stored label. Apply after kmeans.predict() to get the correct cluster_id. Remapped match rate: 100.00% (0 merge-step mismatches)."
+  },
+  "route_optimization": {
+    "solver": "OR-Tools RoutingModel",
+    "first_solution": "PATH_CHEAPEST_ARC",
+    "metaheuristic": "GUIDED_LOCAL_SEARCH",
+    "time_limit_sec": 12,
+    "total_zones": 345,
+    "total_baseline_distance_mi": 410.7108999999999,
+    "total_optimized_distance_mi": 195.258,
+    "total_saved_mi": 215.4529,
+    "overall_pct_saved": 52.4585
+  },
+  "cluster_detail": [
+    {
+      "cluster_id": 0,
+      "zone_count": 37,
+      "pct_saved": 65.74,
+      "distance_saved_mi": 16.2367
+    },
+    {
+      "cluster_id": 1,
+      "zone_count": 18,
+      "pct_saved": 45.51,
+      "distance_saved_mi": 14.1729
+    },
+    {
+      "cluster_id": 2,
+      "zone_count": 22,
+      "pct_saved": 55.49,
+      "distance_saved_mi": 15.8566
+    },
+    {
+      "cluster_id": 3,
+      "zone_count": 19,
+      "pct_saved": 53.09,
+      "distance_saved_mi": 12.5015
+    },
+    {
+      "cluster_id": 4,
+      "zone_count": 24,
+      "pct_saved": 57.72,
+      "distance_saved_mi": 13.0695
+    },
+    {
+      "cluster_id": 5,
+      "zone_count": 22,
+      "pct_saved": 60.23,
+      "distance_saved_mi": 31.1526
+    },
+    {
+      "cluster_id": 6,
+      "zone_count": 12,
+      "pct_saved": 53.79,
+      "distance_saved_mi": 7.2677
+    },
+    {
+      "cluster_id": 7,
+      "zone_count": 18,
+      "pct_saved": 52.21,
+      "distance_saved_mi": 13.5192
+    },
+    {
+      "cluster_id": 8,
+      "zone_count": 22,
+      "pct_saved": 44.0,
+      "distance_saved_mi": 16.2703
+    },
+    {
+      "cluster_id": 9,
+      "zone_count": 17,
+      "pct_saved": 42.37,
+      "distance_saved_mi": 7.6638
+    },
+    {
+      "cluster_id": 10,
+      "zone_count": 10,
+      "pct_saved": 34.22,
+      "distance_saved_mi": 5.9581
+    },
+    {
+      "cluster_id": 11,
+      "zone_count": 12,
+      "pct_saved": 29.6,
+      "distance_saved_mi": 4.0959
+    },
+    {
+      "cluster_id": 12,
+      "zone_count": 25,
+      "pct_saved": 55.64,
+      "distance_saved_mi": 12.6626
+    },
+    {
+      "cluster_id": 13,
+      "zone_count": 21,
+      "pct_saved": 40.08,
+      "distance_saved_mi": 5.9734
+    },
+    {
+      "cluster_id": 14,
+      "zone_count": 15,
+      "pct_saved": 42.81,
+      "distance_saved_mi": 9.0912
+    },
+    {
+      "cluster_id": 15,
+      "zone_count": 25,
+      "pct_saved": 67.91,
+      "distance_saved_mi": 16.763
+    },
+    {
+      "cluster_id": 16,
+      "zone_count": 26,
+      "pct_saved": 69.16,
+      "distance_saved_mi": 13.1979
+    }
+  ],
+  "files": {
+    "dashboard_master": "e:\\DATAVIDWAN\\Waste_Collection_Route_Optimizer\\data\\processed\\dashboard_master.csv",
+    "optimized_routes": "e:\\DATAVIDWAN\\Waste_Collection_Route_Optimizer\\data\\processed\\optimized_routes.csv",
+    "route_summary": "e:\\DATAVIDWAN\\Waste_Collection_Route_Optimizer\\data\\processed\\route_optimization_summary.csv",
+    "zones_clustered": "e:\\DATAVIDWAN\\Waste_Collection_Route_Optimizer\\data\\processed\\zones_clustered.csv",
+    "zones_features": "e:\\DATAVIDWAN\\Waste_Collection_Route_Optimizer\\data\\processed\\zones_features.csv"
+  }
+}
